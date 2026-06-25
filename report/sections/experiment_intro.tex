@@ -1,0 +1,36 @@
+Para el proceso de experimentación, se utilizó una máquina con las siguientes características:
+
+\textbf{Hardware}:
+\begin{itemize}
+    \item Procesador: 12th Gen Intel Core i5-1235U, 4.4 GHz
+    \item Memoria RAM: 12 GB DDR4 3200 MHz
+    \item Almacenamiento: 512 GB SSD NVMe
+\end{itemize}
+
+\textbf{Software}:
+\begin{itemize}
+    \item Sistema Operativo: Windows 11 con WSL2 (Ubuntu
+24.04 LTS)
+    \item Compilador: g++ 13.3.0, Python 3.12
+\end{itemize}
+
+Las entradas fueron generadas mediante \texttt{testcases\_generator.py}. Los programas en C++ leen esos archivos, ejecutan los cuatro algoritmos y registran la satisfacción en \texttt{outputs/} y el tiempo junto la memoria en \texttt{measurements/}. Los gráficos se generan automáticamente con \texttt{plot\_generator.py} a partir de esas mediciones.
+
+
+Para los casos de prueba, generados mediante el script en Python antes mencionado, cada archivo indica en su nombre la cantidad de animes $n$ y el perfil $i \in \{1,2,3\}$.
+
+Para el problema \emph{AniMarathon}, la cantidad de animes $n$ pudo ser de los siguientes tamaños:
+\begin{itemize}
+    \item \textbf{Casos pequeños:} $n \in \{3, 5, 8\}$
+    \item \textbf{Casos medianos:} $n \in \{20, 40, 80\}$
+    \item \textbf{Casos grandes:} $n \in \{100, 150, 200\}$
+\end{itemize}
+
+Cada perfil varía las restricciones de tiempo y energía, así como la relevancia de los bonos, tenemos 3 perfiles por cada tamaño de muestra:
+\begin{itemize}
+    \item \textbf{Perfil 1:} recursos ajustados ($M$ y $E$ entre el 30\% y el 60\% del total teórico).
+    \item \textbf{Perfil 2:} bonos altos y recursos holgados (entre el 85\% y el 100\% del total teórico).
+    \item \textbf{Perfil 3:} caso mixto con parámetros más variados.
+\end{itemize}
+
+Para cada combinación de tamaño y perfil se generó una muestra distinta, obteniendo 27 instancias en total.

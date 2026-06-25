@@ -1,0 +1,44 @@
+
+
+
+En los casos pequeños ($n \in \{3, 5, 8\}$), fuerza bruta y programación dinámica entregaron la misma satisfacción en los 9 casos probados. Los códigos greedy más rápidos, aunque Greedy 1 promedia el 66\% de la satisfacción óptima y Greedy 2 el 94\% en este tamaño de muestra. La figura \ref{fig:pequeno} muestra el caso representativo $n = 8$, donde la programación dinámica ya consume más memoria que la fuerza bruta por mantener la tabla de estados, aunque ambas entregan el mismo valor óptimo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../code/implementation/data/plots/animarathon_summary_n_8.png}
+    \caption{Tiempo y memoria promedio para casos pequeños (representativo: $n = 8$).}
+    \label{fig:pequeno}
+\end{figure}
+
+Para los casos medianos ($n \in \{20, 40, 80\}$), la fuerza bruta dejó de ser viable: en $n = 40$ alcanzó más de 650 segundos en un caso, mientras que la programación dinámica resolvió el mismo tamaño en $\sim$0.11 s en promedio. Greedy 1 promedia solo el 2.2\% del óptimo y Greedy 2 el 72\%. En la figura \ref{fig:mediano} ($n = 40$) se aprecia el salto en memoria de programación dinámica ($\sim$4.7 MB frente a $\sim$124 KB en instancias pequeñas), asociado al crecimiento de $M$ y $E$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../code/implementation/data/plots/animarathon_summary_n_40.png}
+    \caption{Tiempo y memoria promedio para casos medianos (representativo: $n = 40$).}
+    \label{fig:mediano}
+\end{figure}
+
+Para los casos grandes ($n \in \{100, 150, 200\}$) no se reporta fuerza bruta por tiempos excesivos ($>$267 s en promedio para $n = 100$). La programación dinámica resuelve $n = 200$ en menos de un segundo y los códigos greedy mantienen tiempos despreciables. Greedy 2 promedia el 53\% del óptimo y Greedy 1 solo el 7\%. La figura \ref{fig:grande} resume el comportamiento para $n = 200$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../code/implementation/data/plots/animarathon_summary_n_200.png}
+    \caption{Tiempo y memoria promedio para casos grandes (representativo: $n = 200$).}
+    \label{fig:grande}
+\end{figure}
+
+\textbf{Tiempo de ejecución:}
+\begin{itemize}
+    \item La fuerza bruta crece de microsegundos en $n \leq 8$ a varios minutos en $n \geq 40$, en n $\geq$ 100 escala a varias horas.
+    \item Greedy 1 y Greedy 2 mantienen tiempos inferiores a 0.2 ms incluso para $n = 200$.
+    \item La programación dinámica escala de forma aceptable hasta $n = 200$ (cerca de 0,5 segundos en promedio).
+\end{itemize}
+
+\textbf{Uso de memoria:}
+\begin{itemize}
+    \item La fuerza bruta usa poca memoria adicional, pero su tiempo la vuelve impracticable.
+    \item Las heurísticas greedy usan memoria adicional mínima en las mediciones.
+    \item La programación dinámica reserva una tabla $(M+1) \times (E+1)$, lo que explica el gran consumo en perfiles con con valores altos.
+\end{itemize}
+
